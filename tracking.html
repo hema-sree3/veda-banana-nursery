@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Order - Veda Biotech</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div style="text-align:left;">
+  <a href="index.html" style="display:inline-block; margin:15px; padding:10px 20px; background:#2e7d32; color:white; text-decoration:none; border-radius:5px; font-family:Arial; font-weight:bold;">← Back | వెనక్కి</a>
+</div>
+
+<header>
+  <div style="font-size:36px; margin-top:10px;">🍌 🌱 🍌</div>
+  <h2>📦 Track Order</h2>
+  <p class="telugu">ఆర్డర్ ట్రాకింగ్</p>
+</header>
+
+<main>
+  <div class="search-box">
+    <div id="trackingDetails" style="line-height:2; font-size:18px;"></div>
+    <br>
+    <a href="tel:+919052536303" class="call-btn">📞 Call: 90525 36303</a>
+  </div>
+</main>
+
+<script>
+let id = localStorage.getItem("bookingId");
+if (!id) {
+  document.getElementById("trackingDetails").innerHTML =
+    "❌ No booking yet<br>ఇంకా బుకింగ్ లేదు<br><br>🌱 Mundu Available Plants lo book cheyyandi";
+} else {
+  document.getElementById("trackingDetails").innerHTML =
+    "🍌 <b>Grand Naine (G9)</b><br>" +
+    "Booking ID: <b>" + id + "</b><br>" +
+    "👤 Name: " + localStorage.getItem("bookingName") + "<br>" +
+    "📱 Mobile: " + localStorage.getItem("bookingMobile") + "<br>" +
+    "🏡 Village: " + localStorage.getItem("bookingVillage") + "<br>" +
+    "📍 District: " + localStorage.getItem("bookingDistrict") + "<br>" +
+    "🌱 Plants: <b>" + localStorage.getItem("bookingQty") + "</b><br>" +
+    "📦 Status: <b>" + localStorage.getItem("bookingStatus") + "</b>";
+}
+</script>
+</body>
+</html>

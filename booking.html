@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Plants - Veda Biotech</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div style="text-align:left;">
+  <a href="index.html" style="display:inline-block; margin:15px; padding:10px 20px; background:#2e7d32; color:white; text-decoration:none; border-radius:5px; font-family:Arial; font-weight:bold;">← Back | వెనక్కి</a>
+</div>
+
+<header>
+  <h2>📅 Book Plants</h2>
+  <p class="telugu">మొక్కలు బుక్ చేసుకోండి</p>
+</header>
+
+<main>
+  <div class="search-box">
+    <h3>🍌 Grand Naine (G9)</h3><br>
+
+    <label><b>Your Name / మీ పేరు</b></label>
+    <input type="text" id="name" placeholder="Enter name">
+
+    <br><br>
+    <label><b>Mobile Number / మొబైల్ నంబర్</b></label>
+    <input type="tel" id="mobile" placeholder="10 digit number">
+
+    <br><br>
+    <label><b>Village / ఊరు</b></label>
+    <input type="text" id="village" placeholder="Enter village">
+
+    <br><br>
+    <label><b>District / జిల్లా</b></label>
+    <select id="district" style="width:100%; padding:16px; margin-top:12px; border:1px solid #ccc; border-radius:12px; font-size:17px; background:white;">
+      <option value="">Select District / జిల్లా ఎంచుకోండి</option>
+      <option value="Kadapa">Kadapa / కడప</option>
+      <option value="Anantapur">Anantapur / అనంతపురం</option>
+      <option value="Chittoor">Chittoor / చిత్తూరు</option>
+      <option value="Kurnool">Kurnool / కర్నూలు</option>
+    </select>
+
+    <br><br>
+    <label><b>How many plants? / ఎన్ని మొక్కలు?</b></label>
+    <input type="number" id="qty" placeholder="Example: 1000">
+
+    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+      <button type="button" onclick="setQty(500)" style="flex:1; padding:12px; border-radius:10px; border:1px solid #2e7d32; background:#e8f5e9; font-size:16px;">500</button>
+      <button type="button" onclick="setQty(1000)" style="flex:1; padding:12px; border-radius:10px; border:1px solid #2e7d32; background:#e8f5e9; font-size:16px;">1000</button>
+      <button type="button" onclick="setQty(5000)" style="flex:1; padding:12px; border-radius:10px; border:1px solid #2e7d32; background:#e8f5e9; font-size:16px;">5000</button>
+      <button type="button" onclick="setQty(10000)" style="flex:1; padding:12px; border-radius:10px; border:1px solid #2e7d32; background:#e8f5e9; font-size:16px;">10000</button>
+    </div>
+
+    <br>
+    <button onclick="bookNow()" class="call-btn" style="width:100%; border:none;">✅ Book Now / బుక్ చేయండి</button>
+
+    <div id="success" style="display:none; background:#e8f5e9; color:#1b5e20; padding:18px; border-radius:12px; margin-top:15px; text-align:center; font-weight:bold;"></div>
+  </div>
+</main>
+
+<script>
+function setQty(number) {
+  document.getElementById("qty").value = number;
+}
+
+function bookNow() {
+  let name = document.getElementById("name").value;
+  let mobile = document.getElementById("mobile").value;
+  let village = document.getElementById("village").value;
+  let district = document.getElementById("district").value;
+  let qty = document.getElementById("qty").value;
+
+  if (name == "" || mobile == "" || district == "" || qty == "") {
+    alert("Please fill Name, Mobile, District and Plants\nదయచేసి పేరు, మొబైల్, జిల్లా, మొక్కలు నింపండి");
+    return;
+  }
+
+  let id = "VEDA" + Math.floor(1000 + Math.random() * 9000);
+
+  localStorage.setItem("bookingId", id);
+  localStorage.setItem("bookingName", name);
+  localStorage.setItem("bookingMobile", mobile);
+  localStorage.setItem("bookingVillage", village);
+  localStorage.setItem("bookingDistrict", district);
+  localStorage.setItem("bookingQty", qty);
+  localStorage.setItem("bookingStatus", "Booked / బుక్ అయ్యింది");
+
+  let message =
+    "New Booking - Veda Biotech%0A" +
+    "Booking ID: " + id + "%0A" +
+    "Name: " + name + "%0A" +
+    "Mobile: " + mobile + "%0A" +
+    "Village: " + village + "%0A" +
+    "District: " + district + "%0A" +
+    "Plants (G9): " + qty;
+
+  document.getElementById("success").style.display = "block";
+  document.getElementById("success").innerHTML =
+    "✅ Booking Successful!<br>బుకింగ్ పూర్తయింది!<br><br>Booking ID: " + id + "<br>Name: " + name + "<br>District: " + district + "<br>Plants: " + qty +
+    "<br><br><a href='https://wa.me/919052536303?text=" + message + "' target='_blank' style='display:block; background:#25D366; color:white; padding:16px; border-radius:12px; text-decoration:none; font-size:18px;'>💬 Send Booking on WhatsApp<br>వాట్సాప్‌లో పంపండి</a>";
+}
+</script>
+</body>
+</html>

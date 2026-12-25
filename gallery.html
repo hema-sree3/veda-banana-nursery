@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gallery - Veda Banana Nursery</title>
+<style>
+body{font-family:Arial;background:#e8f5e9;margin:0;text-align:center}
+h1{background:#2e7d32;color:white;padding:20px;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;padding:20px}
+.gallery img,.gallery video{width:100%;height:250px;object-fit:cover;border-radius:10px;cursor:pointer}
+a{display:inline-block;margin:15px;padding:10px 20px;background:#2e7d32;color:white;text-decoration:none;border-radius:5px}
+#lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:999;justify-content:center;align-items:center}
+#lightbox img,#lightbox video{max-width:95%;max-height:95%;border-radius:10px}
+#close{position:absolute;top:15px;right:25px;color:white;font-size:40px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🌱 Our Gallery</h1>
+<div style="text-align:left;"><a href="index.html">← Back</a></div>
+
+<div class="gallery">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.03 AM.jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.04 AM (1).jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.05 AM (1).jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.06 AM (1).jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.06 AM (2).jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.07 AM.jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.08 AM.jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.09 AM (2).jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.10 AM (1).jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.13 AM (2).jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.13 AM.jpeg">
+<img src="images/WhatsApp Image 2026-12-25 at 9.54.14 AM (2).jpeg">
+<video autoplay muted loop playsinline src="images/WhatsApp Video 2026-12-25 at 9.54.03 AM.mp4"></video>
+<video autoplay muted loop playsinline src="images/WhatsApp Video 2026-12-25 at 9.54.07 AM.mp4"></video>
+<video autoplay muted loop playsinline src="images/WhatsApp Video 2026-12-25 at 9.54.17 AM (2).mp4"></video>
+</div>
+
+<div id="lightbox" onclick="closeBox()">
+<span id="close">&times;</span>
+<img id="bigPhoto" style="display:none">
+<video id="bigVideo" controls muted loop playsinline style="display:none" onclick="event.stopPropagation()"></video>
+</div>
+
+<script>
+function closeBox(){
+  document.getElementById('lightbox').style.display='none';
+  document.getElementById('bigVideo').pause();
+}
+document.querySelectorAll('.gallery img').forEach(function(photo){
+  photo.onclick=function(){
+    document.getElementById('bigVideo').style.display='none';
+    var img=document.getElementById('bigPhoto');
+    img.src=this.src;
+    img.style.display='block';
+    document.getElementById('lightbox').style.display='flex';
+  }
+});
+document.querySelectorAll('.gallery video').forEach(function(video){
+  video.onclick=function(){
+    document.getElementById('bigPhoto').style.display='none';
+    var v=document.getElementById('bigVideo');
+    v.src=this.src;
+    v.muted=true;
+    v.style.display='block';
+    document.getElementById('lightbox').style.display='flex';
+    v.play();
+  }
+});
+</script>
+</body>
+</html>

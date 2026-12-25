@@ -1,0 +1,100 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(#e8f5e9, #fff8e1);
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(135deg, #1b5e20, #43a047);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+header h1 {
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+header h2 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+header p {
+  font-size: 17px;
+  margin-top: 5px;
+}
+
+.telugu {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 22px 16px;
+}
+
+.search-box {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+  border-top: 6px solid #43a047;
+}
+
+.search-box h2, .search-box h3 {
+  color: #1b5e20;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin-top: 10px;
+  border: 2px solid #a5d6a7;
+  border-radius: 12px;
+  font-size: 17px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #2e7d32;
+  background: #f1f8e9;
+}
+
+button, a {
+  cursor: pointer;
+}
+
+button:active, a:active {
+  transform: scale(0.98);
+}
+
+.call-btn {
+  display: block;
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+  color: white;
+  padding: 17px;
+  border-radius: 14px;
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(46,125,50,0.4);
+}
+body {
+  background-image: linear-gradient(rgba(255,255,255,0.25), rgba(255,255,255,0.25)), url('images/WhatsApp Image 2026-12-25 at 9.54.08 AM.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}

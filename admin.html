@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Veda Biotech</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div style="text-align:left;">
+  <a href="index.html" style="display:inline-block; margin:15px; padding:10px 20px; background:#2e7d32; color:white; text-decoration:none; border-radius:5px; font-family:Arial; font-weight:bold;">← Back | వెనక్కి</a>
+</div>
+
+<header>
+  <h2>👨‍💼 Admin</h2>
+  <p class="telugu">కస్టమర్‌కి మెసేజ్ పంపండి</p>
+</header>
+
+<main>
+  <div class="search-box">
+    <label><b>Customer Name / కస్టమర్ పేరు</b></label>
+    <input type="text" id="name" placeholder="Enter name">
+    <br><br>
+    <label><b>Customer Mobile / మొబైల్ నంబర్</b></label>
+    <input type="tel" id="mobile" placeholder="10 digit number">
+    <br><br>
+    <label><b>Booking ID</b></label>
+    <input type="text" id="bookingId" placeholder="Example: VEDA1234">
+    <br><br>
+    <label><b>Plants / మొక్కలు</b></label>
+    <input type="number" id="qty" placeholder="Example: 1000">
+    <br><br>
+    <label><b>Status / స్థితి</b></label>
+    <select id="status" style="width:100%; padding:16px; margin-top:12px; border:1px solid #ccc; border-radius:12px; font-size:17px; background:white;">
+      <option value="Booked">✅ Booked / బుక్ అయ్యింది</option>
+      <option value="Delivery Confirmed">📅 Delivery Confirmed / డెలివరీ ఖరారు</option>
+      <option value="Loaded">🚚 Loaded / లోడ్ అయ్యింది</option>
+      <option value="Today Delivery">🏠 Today Delivery to Home / ఈరోజు ఇంటికి డెలివరీ</option>
+    </select>
+    <br><br>
+    <button onclick="sendWhatsApp()" style="width:100%; padding:18px; border:none; border-radius:12px; background:#25D366; color:white; font-size:19px; font-weight:bold;">💬 Send on WhatsApp</button>
+  </div>
+
+  <!-- SALES DASHBOARD - DATA ANALYST -->
+  <div style="max-width:900px;margin:30px auto;padding:20px;background:white;border-radius:15px;font-family:Arial;">
+    <h2 style="text-align:center;color:#166534;">📊 Sales Dashboard</h2>
+    <p style="text-align:center;color:#666;">Demo Data - College Presentation</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <div style="background:#f0fdf4;padding:15px;border-radius:10px;min-width:140px;text-align:center;"><h3>₹8.5 Lakh</h3><p>Total Sales 2026</p></div>
+      <div style="background:#f0fdf4;padding:15px;border-radius:10px;min-width:140px;text-align:center;"><h3>120+</h3><p>Total Farmers</p></div>
+      <div style="background:#f0fdf4;padding:15px;border-radius:10px;min-width:140px;text-align:center;"><h3>June</h3><p>Best Month</p></div>
+      <div style="background:#f0fdf4;padding:15px;border-radius:10px;min-width:140px;text-align:center;"><h3>95%</h3><p>Good Reviews</p></div>
+    </div>
+
+    <h3>📅 Month Sales 2026 (Plants Sold)</h3>
+    <canvas id="monthChart"></canvas>
+
+    <h3 style="margin-top:30px;">📈 Year Sales</h3>
+    <canvas id="yearChart"></canvas>
+  </div>
+</main>
+
+<script>
+let password = prompt("Admin Password Enter Cheyyandi");
+if (password != "veda123") { alert("Wrong Password"); window.location.href = "index.html"; }
+
+new Chart(document.getElementById('monthChart'), {
+  type: 'bar',
+  data: { labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  datasets: [{ label: 'Plants Sold', data: [500,700,900,1100,1400,1800,1600,1300,1000,900,750,600], backgroundColor: '#16a34a' }] }
+});
+
+new Chart(document.getElementById('yearChart'), {
+  type: 'line',
+  data: { labels: ['2024','2025','2026'],
+  datasets: [{ label: 'Sales ₹ Lakh', data: [3.2,5.8,8.5], borderColor: '#166534', backgroundColor: '#bbf7d0', fill: true, tension: 0.4 }] }
+});
+
+function sendWhatsApp() {
+  let name = document.getElementById("name").value;
+  let mobile = document.getElementById("mobile").value;
+  let bookingId = document.getElementById("bookingId").value;
+  let qty = document.getElementById("qty").value;
+  let status = document.getElementById("status").value;
+  if (name == "" || mobile == "") { alert("Please enter Name and Mobile\nపేరు, మొబైల్ నంబర్ నింపండి"); return; }
+  let statusText = "";
+  if (status == "Booked") statusText = "✅ Your booking is confirmed.\n✅ మీ బుకింగ్ ఖరారైంది.";
+  else if (status == "Delivery Confirmed") statusText = "📅 Your delivery is confirmed.\n📅 మీ డెలివరీ ఖరారైంది.";
+  else if (status == "Loaded") statusText = "🚚 Your plants are loaded.\n🚚 మీ మొక్కలు లోడ్ అయ్యాయి.";
+  else statusText = "🏠 Today delivery to your home. Please be ready.\n🏠 ఈరోజు మీ ఇంటికి డెలివరీ. దయచేసి సిద్ధంగా ఉండండి.";
+  let lastLine = "";
+  if (status == "Today Delivery") {
+    lastLine = "Ee roju delivery ki meeru available aa?\nఈరోజు డెలివరీకి మీరు అందుబాటులో ఉన్నారా?\n\n1 ani reply cheyandi - Available ✅\n2 ani reply cheyandi - Not Available ❌\n\nSamasya unte call cheyandi: 9052536303";
+  } else {
+    lastLine = "⚠️ Dayachesi ikkada reply cheyakandi.\n⚠️ దయచేసి ఇక్కడ రిప్లై చేయకండి.\nMeeku emaina samasya unte call cheyandi: 9052536303\nమీకు ఏమైనా సమస్య ఉంటే కాల్ చేయండి: 9052536303";
+  }
+  let message = "Namaste " + name + " garu 🙏\nVeda Biotech\n\n" + statusText + "\n\nBooking ID: " + bookingId + "\nPlants (G9): " + qty + "\nStatus: " + status + "\n\n" + lastLine;
+  window.open("https://api.whatsapp.com/send?phone=91" + mobile + "&text=" + encodeURIComponent(message), "_blank");
+}
+</script>
+</body>
+</html>
